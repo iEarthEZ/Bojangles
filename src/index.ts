@@ -3,8 +3,8 @@ import { config } from "dotenv";
 
 // do stuff
 // todo: add welcome message ✅
-// todo: add a coin flip & custom slash command
-// todo: add specific message reply
+// todo: add a coin flip & custom slash command ✅
+// todo: add specific message reply ✅
 // todo: add funny message replies
 
 config();
@@ -55,6 +55,25 @@ app.command("/earthflip", async ({ command, ack, respond, logger }) => {
         });
     } catch(error) {
         logger.error("failed to post coin flip result sorry O;", error);
+    }
+});
+
+app.message(/\bgoodboy\b/i, async ({ message, say, client, logger }) => {
+    if(message.subtype !== undefined)
+    {
+        return;
+    }
+
+    try {
+        await say("I am a good boy 🐶🐕");
+
+        await client.reactions.add({
+            channel: message.channel,
+            timestamp: message.ts,
+            name: "bone",
+        });
+    } catch(error) {
+        logger.error("failed to handle goodboy message", error);
     }
 });
 
