@@ -1,12 +1,6 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
 
-// do stuff
-// todo: add welcome message ✅
-// todo: add a coin flip & custom slash command ✅
-// todo: add specific message reply ✅
-// todo: add funny message replies
-
 config();
 
 function requireEnv(name: string): string {
@@ -74,6 +68,61 @@ app.message(/\bgoodboy\b/i, async ({ message, say, client, logger }) => {
         });
     } catch(error) {
         logger.error("failed to handle goodboy message", error);
+    }
+});
+
+app.command("/wiseearth", async ({ command, ack, respond, logger }) => {
+    await ack();
+
+    const question = command.text.trim();
+
+    try {
+        if(!question) {
+            await respond({
+                response_type: "ephemeral",
+                text: "Ask me a question!\nExample: `/wiseearth Will I become rich?`",
+            });
+            return;
+        }
+
+        const answers = [
+            "It is certain. ✅",
+            "Without a doubt. 👍",
+            "Yes, definitely!",
+            "You may rely on it.",
+            "Most likely.",
+            "Outlook good! 😎",
+            "Signs point to yes.",
+            "Absolutely! 🎉",
+            "Ask again later. 🤔",
+            "Better not tell you now.",
+            "Cannot predict now.",
+            "Concentrate and ask again.",
+            "Reply hazy, try again.",
+            "Don't count on it. 💀",
+            "My sources say no.",
+            "Very doubtful.",
+            "Absolutely not. 😭",
+            "Outlook not so good.",
+            "The future says no.",
+            "I'd rather not answer that. 💀",
+        ];
+
+        const answer = answers[
+            Math.floor(Math.random() * answers.length)
+        ];
+
+        const safeQuestion = question
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+        await respond({
+            response_type: "in_channel",
+            text: `<@${command.user_id}> asked:\n*${safeQuestion}*\n\n ${answer}`,
+        });
+    } catch(error) {
+        logger.error("failed to run wiseearth command", error);
     }
 });
 
