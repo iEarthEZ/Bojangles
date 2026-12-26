@@ -3,7 +3,7 @@ import { config } from "dotenv";
 
 // do stuff
 // todo: add welcome message ✅
-// todo: add a coin flip
+// todo: add a coin flip & custom slash command
 // todo: add specific message reply
 // todo: add funny message replies
 
@@ -40,6 +40,21 @@ app.event("member_joined_channel", async ({ event, client, logger }) => {
         });
     } catch (error) {
         logger.error("FAILED TO POST WELCOME MESSAGE O:", error);
+    }
+});
+
+app.command("/earthflip", async ({ command, ack, respond, logger }) => {
+    await ack();
+
+    const result = Math.random() < 0.5 ? "HEADS" : "TAILS";
+
+    try {
+        await respond({
+            response_type: "in_channel",
+            text: `<@${command.user_id}> flipped a coin and got *${result}*!`,
+        });
+    } catch(error) {
+        logger.error("failed to post coin flip result sorry O;", error);
     }
 });
 
